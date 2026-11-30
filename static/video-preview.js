@@ -5,6 +5,7 @@
     var video = preview.querySelector('video');
     var playButton = preview.querySelector('.video-play-button');
     var fullscreenButton = preview.querySelector('.video-fullscreen-button');
+    var progress = preview.querySelector('.video-progress');
 
     if (!video || !playButton || !fullscreenButton) return;
 
@@ -29,7 +30,26 @@
     }
 
     playButton.addEventListener('click', toggleVideo);
+    video.addEventListener('play', function () {
+      document.querySelectorAll('.video-preview video').forEach(function (otherVideo) {
+        if (otherVideo !== video) otherVideo.pause();
+      });
+    });
     video.addEventListener('ended', resetPreview);
+    video.addEventListener('loadedmetadata', function () {
+      if (progress) progress.max = video.duration;
+    });
+    video.addEventListener('timeupdate', function () {
+      if (progress && !progress.matches(':active')) progress.value = video.currentTime;
+    });
+    if (progress) {
+      progress.addEventListener('input', function () {
+        video.currentTime = Number(progress.value);
+      });
+      progress.addEventListener('click', function (event) {
+        event.stopPropagation();
+      });
+    }
 
     fullscreenButton.addEventListener('click', function () {
       if (document.fullscreenElement === preview || document.webkitFullscreenElement === preview) {

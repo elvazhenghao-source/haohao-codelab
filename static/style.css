@@ -46,6 +46,7 @@
 .course-intro{color:#668494;line-height:1.75;max-width:780px}
 .course-modules h3{font:500 13px/1.4 'DM Sans';color:#3d9bb6;margin:-6px 0 13px}
 .program-grid article{display:flex;flex-direction:column}.program-grid .course-link{margin-top:auto}
+.project-title{font:600 17px 'Space Grotesk';color:#24485e;margin:16px 4px 0}
 .about-copy{max-width:980px}.about-copy>p:not(.eyebrow){max-width:900px}
 .instructor-heading{white-space:nowrap}
 @media(max-width:800px){.instructor-heading{font-size:30px!important;letter-spacing:-1.2px!important}}
@@ -55,3 +56,4 @@
 .site-header nav a.lang-switch{flex-basis:100%;text-align:center;font-size:18px;font-weight:600;margin-top:-4px}
 @media(max-width:800px){.site-header nav a:not(.nav-cta){font-size:12px}}
 @media(max-width:800px){.site-header nav{display:grid;grid-template-columns:repeat(2,max-content);justify-content:end;column-gap:10px;row-gap:7px}.site-header nav a.lang-switch{grid-column:1 / -1}}
+.video-progress{position:absolute;z-index:4;left:78px;right:68px;bottom:26px;width:auto;height:5px;accent-color:#45aec2;cursor:pointer;opacity:.9}
